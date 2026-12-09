@@ -65,6 +65,7 @@ aside h3:first-of-type{margin-top:24px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;margin-top:20px}
 .cols ol{margin:6px 0 0;padding-left:20px}.cols li{margin:4px 0}
+.how details{border:1px solid var(--line);border-radius:10px;background:var(--card);margin-top:8px}.how summary{cursor:pointer;font-weight:600;padding:10px 14px;min-height:44px;box-sizing:border-box}.how details[open] summary{color:var(--red)}.how details>ol,.how details>p{margin:0 14px 12px}.how details>ol{padding-left:34px}.how a{color:var(--red)}
 label{font-size:14px;font-weight:600;display:block}
 select,input,textarea{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card);font-size:16px;width:100%}
 .chk{display:flex;gap:8px;align-items:center;font-weight:400;font-size:16px}.chk input{width:22px;min-height:22px}
@@ -104,8 +105,8 @@ select,input,textarea{min-height:44px;border:1px solid var(--line);border-radius
 <div id="list"></div>
 </div></section>
 <section class="band ex"><div>
-<h2>Đưa vào Lịch iPhone và Mac</h2>
-<p class="hint" style="margin:0">Lịch của Apple không hiểu ngày âm lặp lại, nên app tính sẵn từng ngày dương tương ứng, từ hôm nay đến nhiều năm sau, và xuất ra một file .ics.</p>
+<h2>Đưa vào lịch trên điện thoại và máy tính</h2>
+<p class="hint" style="margin:0">Các app lịch (Apple, Google, Outlook…) không hiểu ngày âm lặp lại, nên app tính sẵn từng ngày dương tương ứng, từ hôm nay đến nhiều năm sau, và xuất ra một file .ics.</p>
 <div class="cols">
 <div>
 <label for="yrs">Xuất bao nhiêu năm</label><select id="yrs"><option value="5">5 năm</option><option value="10" selected>10 năm</option><option value="20">20 năm</option><option value="50">50 năm</option></select>
@@ -119,8 +120,13 @@ select,input,textarea{min-height:44px;border:1px solid var(--line);border-radius
 <div class="row"><button class="btn" id="bBtn">Sao lưu (.json)</button><button class="btn" id="iBtn">Nhập từ file</button><input type="file" id="iFile" accept=".json,application/json" hidden></div>
 <p id="bMsg" class="hint" role="status"></p>
 </div>
-<div><b>Trên Mac</b><ol><li>Mở app Lịch, chọn Tệp › Lịch mới, đặt tên “Âm lịch” (chọn iCloud để iPhone cũng thấy).</li><li>Bấm “Tải file .ics”, rồi mở file vừa tải bằng app Lịch.</li><li>Chọn lịch “Âm lịch” và bấm OK.</li></ol></div>
-<div><b>Trên iPhone, iPad</b><ol><li>Bấm “Tải file .ics” trên máy tính, rồi gửi file sang iPhone qua AirDrop, Mail hoặc Tin nhắn.</li><li>Trên iPhone, bấm vào file vừa nhận.</li><li>Bấm “Thêm tất cả” và chọn lịch “Âm lịch”.</li></ol><p class="hint">Khi thêm việc mới, đánh dấu “Chỉ việc mới” để không bị trùng. Muốn làm lại từ đầu thì xoá lịch “Âm lịch” rồi nhập lại.</p></div>
+<div class="how"><b>Cách nhập file .ics</b>
+<details name="how" open><summary>Mac</summary><ol><li>Mở app Lịch, chọn Tệp › Lịch mới, đặt tên “Âm lịch” (chọn iCloud để iPhone cũng thấy).</li><li>Bấm “Tải file .ics”, rồi mở file vừa tải bằng app Lịch.</li><li>Chọn lịch “Âm lịch” và bấm OK.</li></ol></details>
+<details name="how"><summary>iPhone, iPad</summary><ol><li>Bấm “Tải file .ics” trên máy tính, rồi gửi file sang iPhone qua AirDrop, Mail hoặc Tin nhắn.</li><li>Trên iPhone, bấm vào file vừa nhận.</li><li>Bấm “Thêm tất cả” và chọn lịch “Âm lịch”.</li></ol><p class="hint">Nếu đã nhập trên Mac vào lịch iCloud thì iPhone tự có, không cần làm bước này.</p></details>
+<details name="how"><summary>Android, Google Calendar</summary><ol><li>Trên máy tính, mở <a href="https://calendar.google.com" target="_blank" rel="noopener">calendar.google.com</a>. Ở cột trái, bấm dấu + cạnh “Lịch khác” › Tạo lịch mới, đặt tên “Âm lịch”.</li><li>Bấm biểu tượng bánh răng › Cài đặt › Nhập và xuất.</li><li>Chọn file .ics vừa tải, chọn lịch “Âm lịch” rồi bấm Nhập.</li><li>Điện thoại Android dùng cùng tài khoản Google sẽ tự đồng bộ (bật lịch “Âm lịch” trong app Google Lịch nếu chưa thấy).</li></ol></details>
+<details name="how"><summary>Windows, Outlook</summary><ol><li>Outlook trên web hoặc Outlook mới trên Windows: mở Lịch, bấm “Thêm lịch” › “Tải lên từ tệp”.</li><li>Chọn file .ics, chọn lịch muốn thêm vào rồi bấm Nhập.</li><li>Outlook cổ điển: Tệp › Mở và Xuất › Nhập/Xuất › Nhập tệp iCalendar (.ics).</li></ol><p class="hint">Dùng Google Calendar trên Windows thì làm theo mục Android, Google Calendar.</p></details>
+<details name="how"><summary>Linux</summary><ol><li>Thunderbird: mở Lịch, chọn Tệp › Mở › Tệp lịch…, hoặc Sự kiện và Tác vụ › Nhập, rồi chọn file .ics.</li><li>GNOME Calendar: mở file .ics bằng app Lịch và bấm Nhập.</li><li>KDE (Merkuro, KOrganizer): Tệp › Nhập › Nhập lịch.</li></ol></details>
+<p class="hint">Khi thêm việc mới, đánh dấu “Chỉ việc mới” để không bị trùng. Muốn làm lại từ đầu thì xoá lịch “Âm lịch” rồi nhập lại.</p></div>
 </div>
 </div></section>
 <div class="ov" id="ov"><form class="dlg" id="fm">
@@ -284,7 +290,7 @@ function download(name,text,type){const b=new Blob([text],{type}),u=URL.createOb
 $('xBtn').onclick=()=>{
   const{text,n}=buildIcs();if(!n){$('xMsg').textContent='Không có việc nào để xuất.';return}
   download('am-lich.ics',text,'text/calendar;charset=utf-8');LS.set('amlich.lastExport',Date.now());
-  $('xMsg').textContent=`Đã tạo file với ${n} sự kiện. Mở file bằng app Lịch để nhập.`;renderX()};
+  $('xMsg').textContent=`Đã tạo file với ${n} sự kiện. Xem cách nhập ở cột bên cạnh.`;renderX()};
 // sao lưu: cùng định dạng với app Mac (Backup {app, version, tasks})
 const iso=ms=>new Date(ms||Date.now()).toISOString().replace(/\.\d{3}Z$/,'Z');
 $('bBtn').onclick=()=>{const a=all();if(!a.length){$('bMsg').textContent='Chưa có việc nào để sao lưu.';return}
